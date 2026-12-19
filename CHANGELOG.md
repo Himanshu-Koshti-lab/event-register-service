@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+- **Full width.** The views use the whole window, as in Red Skull: no padding and no frames round the content. The
+  stats, the cards of a page and the two columns are split by thin lines instead of gaps.
+
 ## [2.2.0] - 2026-12-18
 
 ### Changed
