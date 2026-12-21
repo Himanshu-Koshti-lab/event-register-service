@@ -10,6 +10,7 @@ import RequestsView from './components/RequestsView'
 import Sidebar, { NOTES, TITLES, type View } from './components/Sidebar'
 import { AccountView, UsersView } from './components/UsersView'
 import { Toast, type Notify } from './components/ui'
+import AboutButton from './components/About'
 
 const VIEWS: View[] = ['requests', 'new', 'catalog', 'reports', 'users', 'account']
 
@@ -116,6 +117,7 @@ function Console({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
               + New request
             </button>
           )}
+          <AboutButton />
           <UserMenu me={me} onAccount={() => setView('account')} onSignOut={onSignOut} />
         </header>
 

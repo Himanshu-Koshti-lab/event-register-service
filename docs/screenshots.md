@@ -2,6 +2,8 @@
 
 All screenshots from the `screenshots/` folder, in file order.
 
+- [About flow](#about-flow)
+- [About](#about)
 - [Approve](#approve)
 - [Catalog](#catalog)
 - [Layout after collapsed](#layout-after-collapsed)
@@ -13,6 +15,14 @@ All screenshots from the `screenshots/` folder, in file order.
 - [Profile menu](#profile-menu)
 - [Report](#report)
 - [Requests](#requests)
+
+## About flow
+
+![About flow](screenshots/about-flow.gif)
+
+## About
+
+![About](screenshots/about.png)
 
 ## Approve
 
