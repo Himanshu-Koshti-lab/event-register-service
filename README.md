@@ -20,7 +20,13 @@ Once an admin approves, the requester issues an **access key**. With that key th
 | **Preview, as the application gets it** | **Request report** |
 | ![Preview](docs/screenshots/preview.png) | ![Report](docs/screenshots/report.png) |
 
-See all 10 screenshots on one page: [docs/screenshots.md](docs/screenshots.md).
+**ⓘ About** (top right, or `#about`) shows how an app gets and uses event access: a moving diagram of who talks to whom, the steps with copyable snippets, code examples and how each call is secured.
+
+| The About page | Who talks to whom, in order |
+|---|---|
+| ![About: what ERS is and how to connect your app](docs/screenshots/about.png) | ![The moving diagram of the messages between your app and ERS](docs/screenshots/about-flow.gif) |
+
+See all 12 screenshots on one page: [docs/screenshots.md](docs/screenshots.md).
 
 ## Run it
 
