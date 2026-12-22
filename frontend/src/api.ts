@@ -263,13 +263,6 @@ export interface User {
   heimdall: boolean
 }
 
-/** Development only (ERS_DEV_LOGIN): logins offered on the sign-in page. */
-export interface DevAccount {
-  username: string
-  role: Role
-  password: string
-}
-
 /** Starts "Sign in with Heimdall" (a full-page redirect, handled by the server). */
 export const HEIMDALL_SIGN_IN_URL = '/oauth2/authorization/heimdall'
 
@@ -287,8 +280,6 @@ export const auth = {
     const encrypt = await challenge()
     return request<void>('POST', '/api/auth/password', { current: await encrypt(current), next: await encrypt(next) })
   },
-  /** [] when dev login is off (the server answers 404). */
-  devAccounts: () => request<DevAccount[]>('GET', '/api/auth/dev-accounts').catch(() => [] as DevAccount[]),
 }
 
 export const users = {

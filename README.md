@@ -36,7 +36,7 @@ make backend DB=local      # API on :8098, PostgreSQL in Docker (before ERS has 
 make frontend              # UI on http://localhost:5176
 ```
 
-Dev login is on: the sign-in page offers `admin` (approves, edits the catalogue) and `user` (raises requests).
+Sign in as `admin` / `admin-dev-password` (approves, edits the catalogue) or `user` / `user-dev-password` (raises requests).
 Once PGaas has given ERS its database, drop `DB=local`. To run ERS in kind (`product-dev`), use `make deploy`.
 
 ## Docs

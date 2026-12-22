@@ -21,8 +21,8 @@ DB_SCRIPT := $(if $(filter local,$(DB)),scripts/local-db.sh,scripts/pgaas-db.sh)
 DEV_MAVEN_OPTS ?= -Xmx192m -XX:+UseSerialGC -XX:TieredStopAtLevel=1
 DEV_JVM_ARGS ?= -Xms64m -Xmx256m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k
 
-## Development logins, shown on the sign-in page for one-click sign-in (ERS_DEV_LOGIN). Created on first start.
-DEV_LOGINS ?= ERS_GROUP_PREFIX=ers.local ERS_DEV_LOGIN=true ERS_ADMIN_PASSWORD=admin-dev-password ERS_USER_PASSWORD=user-dev-password
+## Development logins, created on first start; type them on the sign-in page.
+DEV_LOGINS ?= ERS_GROUP_PREFIX=ers.local ERS_ADMIN_PASSWORD=admin-dev-password ERS_USER_PASSWORD=user-dev-password
 
 ## "Sign in with Heimdall" works locally too when kind has the client secret (make heimdall-secret) and Heimdall's
 ## port-forward (8196) runs; the same dev admin and user as in kind, by their Heimdall id.
