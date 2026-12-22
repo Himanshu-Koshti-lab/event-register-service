@@ -14,9 +14,8 @@ services:
       - SPRING_DATASOURCE_URL
       - SPRING_DATASOURCE_USERNAME
       - SPRING_DATASOURCE_PASSWORD
-      # Local development stack: one-click dev logins are on.
+      # Local development stack: seeded dev logins (typed on the sign-in page).
       - ERS_GROUP_PREFIX=ers.local
-      - ERS_DEV_LOGIN=true
       - ERS_ADMIN_PASSWORD=admin-dev-password
       - ERS_USER_PASSWORD=user-dev-password
     # The image sizes the heap from this limit (MaxRAMPercentage=60 → ~300 MiB).

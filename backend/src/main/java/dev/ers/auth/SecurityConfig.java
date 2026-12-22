@@ -48,7 +48,7 @@ public class SecurityConfig {
 			.addFilterBefore(new SessionAuthenticationFilter(sessions), AnonymousAuthenticationFilter.class)
 			.authorizeHttpRequests(a -> a
 				.requestMatchers("/api/auth/csrf", "/api/auth/challenge", "/api/auth/login", "/api/auth/logout",
-						"/api/auth/dev-accounts", "/api/auth/options")
+						"/api/auth/options")
 				.permitAll()
 				.requestMatchers("/actuator/health", "/actuator/health/**")
 				.permitAll()

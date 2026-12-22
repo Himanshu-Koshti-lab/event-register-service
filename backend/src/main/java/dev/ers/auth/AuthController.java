@@ -1,7 +1,6 @@
 package dev.ers.auth;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.http.CacheControl;
@@ -52,9 +51,6 @@ class AuthController {
 	record NewRole(Role role) {
 	}
 
-	record DevAccount(String username, Role role, String password) {
-	}
-
 	private final UserStore users;
 	private final SessionStore sessions;
 	private final LoginCrypto crypto;
@@ -73,25 +69,6 @@ class AuthController {
 	@GetMapping("/api/auth/options")
 	ResponseEntity<Options> options() {
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(new Options(heimdall.enabled()));
-	}
-
-	/**
-	 * Development only (ERS_DEV_LOGIN=true): the seeded admin and user with their passwords, for one-click sign-in,
-	 * but only while each password still is that login's password. 404 when off.
-	 */
-	@GetMapping("/api/auth/dev-accounts")
-	ResponseEntity<List<DevAccount>> devAccounts() {
-		if (!config.devLogin()) {
-			throw HttpProblem.notFound("Not found");
-		}
-		List<DevAccount> out = new ArrayList<>();
-		if (users.matches(config.adminUsername(), config.adminPassword())) {
-			out.add(new DevAccount(config.adminUsername(), users.role(config.adminUsername()).orElse(Role.admin), config.adminPassword()));
-		}
-		if (users.matches(config.userUsername(), config.userPassword())) {
-			out.add(new DevAccount(config.userUsername(), users.role(config.userUsername()).orElse(Role.user), config.userPassword()));
-		}
-		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(out);
 	}
 
 	/** Sets the XSRF-TOKEN cookie the UI echoes back in X-XSRF-TOKEN on every change. */

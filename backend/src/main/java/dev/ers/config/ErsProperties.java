@@ -20,6 +20,6 @@ public record ErsProperties(Topics topics, Consume consume, boolean seedCatalog,
 	}
 
 	public record Auth(String adminUsername, String adminPassword, String userUsername, String userPassword,
-			int sessionIdleMinutes, int sessionMaxHours, boolean secureCookie, boolean devLogin) {
+			int sessionIdleMinutes, int sessionMaxHours, boolean secureCookie) {
 	}
 }

@@ -34,9 +34,6 @@ public class UserSeeder implements SmartInitializingSingleton {
 			throw new IllegalStateException(
 					"No ERS logins yet: set ERS_ADMIN_PASSWORD (at least 12 characters; optionally ERS_ADMIN_USERNAME) to create the first admin");
 		}
-		if (a.devLogin()) {
-			log.warn("ERS_DEV_LOGIN is on: the login page shows the seeded logins with their passwords. Development only!");
-		}
 	}
 
 	private void seed(String username, String password, Role role) {

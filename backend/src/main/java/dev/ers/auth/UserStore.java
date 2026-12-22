@@ -73,18 +73,6 @@ public class UserStore {
 		return Optional.of(view(u, now));
 	}
 
-	/** Whether the password is this user's, without counting a failure. For the dev login list. */
-	@Transactional(readOnly = true)
-	public boolean matches(String username, String password) {
-		if (username == null || password == null || password.isEmpty() || !fits(password)) {
-			return false;
-		}
-		return users.findById(username)
-			.filter(u -> !u.isHeimdall())
-			.map(u -> encoder.matches(password, u.getPasswordHash()))
-			.orElse(false);
-	}
-
 	@Transactional(readOnly = true)
 	public boolean isHeimdall(String username) {
 		return users.findById(username).map(AppUser::isHeimdall).orElse(false);
