@@ -71,7 +71,7 @@ function useCollapsed() {
 }
 
 /**
- * Left rail, as in PGaas: brand with « and the views (the signed-in user, theme and sign-out are in the profile menu at the top right). Kafka and the
+ * Left rail, as in PGaas: brand with « and the views (the signed-in user, settings and sign-out are in the profile menu at the top right). Kafka and the
  * connection are in the status bar, said once. Collapses to a narrow rail of icons (names in tooltips).
  */
 export default function Sidebar({
