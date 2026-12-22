@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.6.0] - 2026-12-22
 ### Removed
 - **Dev quick login.** The sign-in page no longer lists the seeded logins with their passwords. `ERS_DEV_LOGIN` and
   `GET /api/auth/dev-accounts` are gone, and the kind dev overlay, `make backend` and docker compose no longer turn it
