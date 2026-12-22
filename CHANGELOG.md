@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.5.0] - 2026-12-22
 ### Added
 - **About** (`ⓘ About` at the top right, `#about`): how an app gets and uses event access. A moving diagram plays the messages
   between your app and ERS in order, followed by the steps with copyable snippets, code examples and a
