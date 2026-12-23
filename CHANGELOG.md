@@ -6,6 +6,9 @@
   starts, with the pod's own ServiceAccount token: no vault credential is stored. Setup: `docs/vault.md`.
 
 ### Changed
+- **The pod's ServiceAccount is now `ers`** (was `ers-pgaas-agent`), named after the app. The Service, Role and
+  RoleBinding `ers-pgaas-agent` keep their names, so the PGaas registry entry is unchanged. Before deploying, allow
+  `product-dev` / `ers` on the application's Kubernetes access tab in Vault Manager. `make deploy` removes the old account.
 - In kind, a new ERS pod does not start when the vault is down, refuses access or lacks the key. `make heimdall-secret`
   now only serves `make backend`.
 

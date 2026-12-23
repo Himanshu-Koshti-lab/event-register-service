@@ -13,7 +13,7 @@ This needs Vault Manager 3.0.0 or later in `infra-dev`.
 
 1. In the vault-manager repo: `make agent-image`.
 2. In Vault Manager: create the application `ers`. In **dev**, add the secret `ERS_HEIMDALL_CLIENT_SECRET`.
-3. On its **Kubernetes access** tab, add namespace `product-dev`, ServiceAccount `ers-pgaas-agent` (the one ERS's pod runs as).
+3. On its **Kubernetes access** tab, add namespace `product-dev`, ServiceAccount `ers` (the one ERS's pod runs as).
 4. Here: `make deploy`. Then check `kubectl -n product-dev logs deploy/ers -c vault-agent`.
 
 **Changing the value:** update it in Vault Manager, then `kubectl -n product-dev rollout restart deploy/ers`.
