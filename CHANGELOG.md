@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.8.0] - 2026-12-23
 ### Changed
 - **Full name in Kubernetes: `event-register-service`** (was `ers`). The Deployment, Service, container, image, ServiceAccount and labels, and
   `event-register-service-pgaas-agent` (was `ers-pgaas-agent`). The Vault Manager application is `event-register-service` too.
