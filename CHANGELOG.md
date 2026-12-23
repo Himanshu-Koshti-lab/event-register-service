@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [2.7.0] - 2026-12-23
 ### Added
 - **Heimdall client secret from Vault Manager.** In kind, the `vault-agent` init container reads it each time the pod
   starts, with the pod's own ServiceAccount token: no vault credential is stored. Setup: `docs/vault.md`.
