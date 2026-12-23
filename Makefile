@@ -118,6 +118,8 @@ deploy: kafka-ready kind-load check-token
 	@# ERS waits for the Secret ers-db, which its pgaas-agent sidecar writes once PGaas sends the credentials.
 	kubectl -n $(NS) rollout status deploy/ers --timeout=300s || \
 	  { echo "Still waiting for the database: kubectl -n $(NS) logs deploy/ers -c pgaas-agent"; exit 1; }
+	@# The pod's ServiceAccount used to be called ers-pgaas-agent; now that no pod runs as it, it goes.
+	@kubectl -n $(NS) delete serviceaccount/ers-pgaas-agent --ignore-not-found >/dev/null
 	@echo "Now: make port-forward  ->  http://localhost:$(LOCAL_PORT)"
 
 status:

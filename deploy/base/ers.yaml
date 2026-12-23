@@ -27,9 +27,9 @@ spec:
     spec:
       # No Docker-link style env vars (ERS_PORT=tcp://...) for every Service: they can clash with app settings.
       enableServiceLinks: false
-      # The pod runs as the agent's service account (it writes the Secret ers-db), but no token is mounted for the
-      # whole pod: only the agent container gets one (volume agent-sa below). The app never talks to the Kubernetes API.
-      serviceAccountName: ers-pgaas-agent
+      # ERS's own service account: pgaas-agent uses it to write the Secret ers-db (pgaas-agent.yaml), and vault-agent to show
+      # Vault Manager who the pod is. No token is mounted for the whole pod: each agent gets its own, ERS gets none.
+      serviceAccountName: ers
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
