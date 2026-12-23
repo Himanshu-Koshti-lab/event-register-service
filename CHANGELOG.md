@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+### Changed
+- **Full name in Kubernetes: `event-register-service`** (was `ers`). The Deployment, Service, container, image, ServiceAccount and labels, and
+  `event-register-service-pgaas-agent` (was `ers-pgaas-agent`). The Vault Manager application is `event-register-service` too.
+- Unchanged on purpose: the PGaas app name `ers` (it names the database), the `ers-…` Secrets, the Kafka group prefix `ers`, the Heimdall
+  client id and the settings `ERS_…`. No data moves.
+- Upgrading a cluster that has the old names: see [docs/vault.md](docs/vault.md) for the vault, change the PGaas registry address,
+  deploy, then delete the old Deployment, Services, ServiceAccount, Role and RoleBinding.
 
 ## [2.7.0] - 2026-12-23
 ### Added

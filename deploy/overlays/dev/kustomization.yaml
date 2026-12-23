@@ -17,14 +17,14 @@ secretGenerator:
       - ERS_ADMIN_PASSWORD=admin-dev-password
       - ERS_USER_PASSWORD=user-dev-password
     options:
-      labels: {app.kubernetes.io/part-of: ers}
+      labels: {app.kubernetes.io/part-of: event-register-service}
 patches:
   # The pgaas-agent sidecar asks the PGaas of the same environment (in infra-dev) for the registry entry ers/dev.
-  - target: {kind: Deployment, name: ers}
+  - target: {kind: Deployment, name: event-register-service}
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
-      metadata: {name: ers}
+      metadata: {name: event-register-service}
       spec:
         template:
           spec:
@@ -37,16 +37,16 @@ patches:
                   - {name: PGAAS_ENV, value: dev}
                   - {name: PGAAS_URL, value: "http://pgaas.infra-dev.svc.cluster.local:8090"}
   # The dev Kafka in infra-dev, run by Strimzi (Hawkeye repo, deploy/base/kafka.yaml). Dev also gets one-click dev login.
-  - target: {kind: Deployment, name: ers}
+  - target: {kind: Deployment, name: event-register-service}
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
-      metadata: {name: ers}
+      metadata: {name: event-register-service}
       spec:
         template:
           spec:
             containers:
-              - name: ers
+              - name: event-register-service
                 env:
                   - {name: KAFKA_BOOTSTRAP_SERVERS, value: "kafka-kafka-bootstrap.infra-dev.svc:9092"}
                   # Sign in with Heimdall: the issuer browsers use (its port-forward) and its in-cluster address.

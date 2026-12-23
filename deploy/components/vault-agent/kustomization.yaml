@@ -5,15 +5,15 @@ kind: Component
 patches:
   # Take the Secret ers-heimdall out of the pod: Spring ranks environment variables above imported files, so an old
   # value there would win over the vault's. "test" stops the build if the list in deploy/base/ers.yaml changes order.
-  - target: {kind: Deployment, name: ers}
+  - target: {kind: Deployment, name: event-register-service}
     patch: |-
       - {op: test, path: /spec/template/spec/containers/0/envFrom/2/secretRef/name, value: ers-heimdall}
       - {op: remove, path: /spec/template/spec/containers/0/envFrom/2}
-  - target: {kind: Deployment, name: ers}
+  - target: {kind: Deployment, name: event-register-service}
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
-      metadata: {name: ers}
+      metadata: {name: event-register-service}
       spec:
         template:
           spec:
@@ -35,7 +35,7 @@ patches:
                   readOnlyRootFilesystem: true
                   capabilities: {drop: [ALL]}
             containers:
-              - name: ers
+              - name: event-register-service
                 env:
                   # Spring Boot reads one property per file, named after the file.
                   - {name: SPRING_CONFIG_IMPORT, value: "configtree:/vault/secrets/"}
