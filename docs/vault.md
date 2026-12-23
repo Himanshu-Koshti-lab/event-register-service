@@ -12,11 +12,11 @@ The database password still comes from pgaas-agent (Secret `ers-db`), and the fi
 This needs Vault Manager 3.0.0 or later in `infra-dev`.
 
 1. In the vault-manager repo: `make agent-image`.
-2. In Vault Manager: create the application `ers`. In **dev**, add the secret `ERS_HEIMDALL_CLIENT_SECRET`.
-3. On its **Kubernetes access** tab, add namespace `product-dev`, ServiceAccount `ers` (the one ERS's pod runs as).
-4. Here: `make deploy`. Then check `kubectl -n product-dev logs deploy/ers -c vault-agent`.
+2. In Vault Manager: create the application `event-register-service`. In **dev**, add the secret `ERS_HEIMDALL_CLIENT_SECRET`.
+3. On its **Kubernetes access** tab, add namespace `product-dev`, ServiceAccount `event-register-service` (the one ERS's pod runs as).
+4. Here: `make deploy`. Then check `kubectl -n product-dev logs deploy/event-register-service -c vault-agent`.
 
-**Changing the value:** update it in Vault Manager, then `kubectl -n product-dev rollout restart deploy/ers`.
+**Changing the value:** update it in Vault Manager, then `kubectl -n product-dev rollout restart deploy/event-register-service`.
 
 **The Secret `ers-heimdall`** (`make heimdall-secret`) is no longer used in kind. Keep it if you run ERS locally:
 `make backend` reads it, and without it only password logins work there.

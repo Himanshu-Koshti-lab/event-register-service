@@ -38,7 +38,7 @@ The UI is type-checked and linted.
 ERS runs next to EDS in `product-dev` and gets its database from PGaas (`infra-dev`) through pgaas-agent:
 
 1. **Registry entry:** PGaas's `registry/databases.json` must list
-   `{"app": "ers", "env": "dev", "url": "http://ers-pgaas-agent.product-dev.svc.cluster.local:8080"}`
+   `{"app": "ers", "env": "dev", "url": "http://event-register-service-pgaas-agent.product-dev.svc.cluster.local:8080"}`
    (merged on PGaas main).
 2. **App token:** a PGaas admin issues one for `ers/dev` (PGaas → Registry). Store it with `make pgaas-token`.
 3. **Deploy:** `make deploy` checks that the dev Kafka (Strimzi, in `infra-dev`, from the Hawkeye repo) is
@@ -54,15 +54,14 @@ Deployment of its own. It starts first; on the very first start ERS waits for th
 writes once PGaas delivers. Every ERS pod has its own agent; any of them can receive the delivery, and the
 credentials stay the same when an agent asks again.
 
-- **Only the agent has a Kubernetes token.** The pod runs as the ServiceAccount `ers` with
+- **Only the agent has a Kubernetes token.** The pod runs as the ServiceAccount `event-register-service` with
   `automountServiceAccountToken: false`; the projected volume `agent-sa` (token, CA, namespace) is mounted into the
   agent container alone.
-- **The registry address did not change.** The Service `ers-pgaas-agent` selects the ERS pods and forwards its port
-  8080 to the sidecar's port 9080 (not 8080: the agent shares the pod's network with the app), so
-  `http://ers-pgaas-agent.product-dev.svc.cluster.local:8080` still works.
+- **PGaas delivers to the Service `event-register-service-pgaas-agent`.** It selects the ERS pods and forwards its port 8080 to the
+  sidecar's 9080. The address in the PGaas registry must match it.
 - **The Service also routes to pods that are not Ready yet** (`publishNotReadyAddresses`). A pod is Ready only when
   the app is, and the app needs the Secret first: without this a first install could never receive the delivery.
-- Logs: `kubectl -n product-dev logs deploy/ers -c pgaas-agent`.
+- Logs: `kubectl -n product-dev logs deploy/event-register-service -c pgaas-agent`.
 
 ## Releasing
 
