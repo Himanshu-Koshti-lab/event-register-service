@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- **Heimdall client secret from Vault Manager.** In kind, the `vault-agent` init container reads it each time the pod
+  starts, with the pod's own ServiceAccount token: no vault credential is stored. Setup: `docs/vault.md`.
+
+### Changed
+- In kind, a new ERS pod does not start when the vault is down, refuses access or lacks the key. `make heimdall-secret`
+  now only serves `make backend`.
 
 ## [2.6.1] - 2026-12-23
 ### Changed

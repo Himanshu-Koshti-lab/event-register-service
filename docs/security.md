@@ -40,7 +40,7 @@ audience, nonce and expiry). Passwords keep working.
 
 Setup: register a confidential app `ers` at Heimdall (My apps) with the redirect URIs
 `http://localhost:8198/login/oauth2/code/heimdall` (kind), `http://localhost:8098/...` and `http://localhost:5176/...`
-(local), then `make heimdall-secret`.
+(local). In kind, store the client secret in Vault Manager ([vault.md](vault.md)); for local runs, `make heimdall-secret`.
 
 ## Applications: access keys
 

@@ -94,7 +94,8 @@ pgaas-token:
 	    --dry-run=client -o yaml | kubectl apply -f - >/dev/null && echo "secret/ers-pgaas-token saved"
 	@kubectl -n $(NS) rollout restart deploy/ers >/dev/null 2>&1 || true
 
-## The client secret Heimdall showed once when the app "ers" was registered (Heimdall → My apps).
+## The client secret Heimdall showed once when the app "ers" was registered (Heimdall → My apps). For local runs
+## (`make backend`): in kind ERS takes it from Vault Manager (docs/vault.md).
 heimdall-secret:
 	@kubectl apply -f $(OVERLAY)/namespace.yaml >/dev/null
 	@printf "Heimdall client secret for ers: "; stty -echo 2>/dev/null; read secret; stty echo 2>/dev/null; echo; \

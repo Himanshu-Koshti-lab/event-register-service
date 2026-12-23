@@ -45,6 +45,7 @@ Once PGaas has given ERS its database, drop `DB=local`. To run ERS in kind (`pro
 |---|---|
 | [docs/concepts.md](docs/concepts.md) | Events, versions, fields, registrations, keys: how they fit |
 | [docs/api.md](docs/api.md) | The application API (`/api/v1`) and the UI API |
+| [docs/vault.md](docs/vault.md) | The Heimdall client secret from Vault Manager, with no stored credential |
 | [docs/configuration.md](docs/configuration.md) | Every setting and environment variable |
 | [docs/security.md](docs/security.md) | Sign-in, roles, keys, what is stored |
 | [docs/development.md](docs/development.md) | Local runs, tests, kind, PGaas, releasing |
