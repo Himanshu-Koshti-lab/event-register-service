@@ -12,6 +12,10 @@ Once an admin approves, the requester issues an **access key**. With that key th
 - **consumes** through ERS and gets each event cut down to exactly the fields it registered for, or
 - **produces** through ERS, and every event is checked against its registration and stamped with the event version.
 
+**Watch the video** (70 seconds, with sound):
+
+https://github.com/user-attachments/assets/fac88042-9d21-4823-8573-7f1e76433e9d
+
 ![Requests](docs/screenshots/requests.png)
 
 | New request | Admin decision |
